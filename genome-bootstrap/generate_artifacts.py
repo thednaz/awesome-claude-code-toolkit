@@ -246,23 +246,117 @@ def generate_interview(registry, qmap):
         lines.append("No complete gaps identified — all questions feed at least one skill.")
     lines.append("")
 
-    lines.append("### Missing Skill Areas Identified")
+    lines.append("### Empirical Coverage Analysis")
     lines.append("")
-    missing_areas = [
-        ("DDD Bounded Context Enforcement", "No skill enforces bounded context boundaries at code level. Skills discuss DDD concepts but don't validate that code respects context maps."),
-        ("CAP Theorem Trade-off Documentation", "No skill forces documentation of CAP choices per service. Distributed system skills assume consistency models without requiring explicit documentation."),
-        ("Business Invariant Enforcement", "No skill validates that business rules are enforced across aggregates. Event-driven skills handle events but don't check invariant preservation."),
-        ("Distributed Systems Failure Mode Design", "Skills cover circuit breakers and retries but none systematically catalogs failure modes (network partition, split brain, data loss) per service."),
-        ("Saga Compensation Pattern Verification", "Saga skills exist but none verifies that all compensation paths are tested. No skill ensures compensation idempotency."),
-        ("Event Schema Versioning Enforcement", "Event skills mention versioning but none enforces schema registry usage or validates backward compatibility on every event change."),
-        ("Idempotency Enforcement", "Multiple skills mention idempotency but none provides a systematic check that all event handlers and API endpoints are idempotent."),
-        ("Consistency Model Checking", "No skill validates that the chosen consistency model (strong/eventual) is correctly implemented and tested per data path."),
-        ("Cross-Service Contract Testing", "Consumer-driven contract testing is mentioned but no skill enforces Pact or similar contract test execution in CI."),
-        ("Observability-Driven Development", "Monitoring skills exist but none enforces the pattern of designing observability before implementing features."),
+    lines.append("Each area below was searched against all 1235 skill name/descriptions and body text.")
+    lines.append("Coverage levels: **Dedicated** (purpose-built skill exists), **Mentioned** (topic appears in other skills), **Thin** (< 5 mentions), **Gap** (0-1 mentions).")
+    lines.append("")
+
+    # Empirically validate each area by searching skill content
+    from pathlib import Path
+    REPOS_DIR = Path("/root/genome-bootstrap/repos")
+
+    coverage_areas = [
+        {
+            "name": "DDD Bounded Context Enforcement",
+            "search_terms": ["bounded context", "context map", "context boundary"],
+            "search_terms_name": ["bounded context"],
+        },
+        {
+            "name": "CAP Theorem Trade-off Documentation",
+            "search_terms": ["cap theorem"],
+            "search_terms_name": ["cap theorem"],
+        },
+        {
+            "name": "Business Invariant Enforcement",
+            "search_terms": ["business invariant", "domain invariant", "invariant check", "invariant enforcement"],
+            "search_terms_name": ["invariant"],
+        },
+        {
+            "name": "Distributed Systems Failure Mode Design",
+            "search_terms": ["failure mode", "chaos engineering", "fault injection", "failure scenario"],
+            "search_terms_name": ["failure mode", "chaos"],
+        },
+        {
+            "name": "Saga Compensation Pattern Verification",
+            "search_terms": ["compensation test", "compensation verif", "saga test", "rollback test"],
+            "search_terms_name": ["compensation"],
+        },
+        {
+            "name": "Event Schema Versioning Enforcement",
+            "search_terms": ["schema registry", "schema versioning", "schema evolution", "backward compat"],
+            "search_terms_name": ["schema version", "schema evolution"],
+        },
+        {
+            "name": "Idempotency Enforcement",
+            "search_terms": ["idempotency key", "idempotent handler", "exactly once", "idempotency check"],
+            "search_terms_name": ["idempoten"],
+        },
+        {
+            "name": "Consistency Model Checking",
+            "search_terms": ["eventual consistency", "strong consistency", "consistency model", "consistency guarantee"],
+            "search_terms_name": ["consistency"],
+        },
+        {
+            "name": "Cross-Service Contract Testing",
+            "search_terms": ["contract test", "consumer-driven contract", "contract verif"],
+            "search_terms_name": ["contract test", "contract verif"],
+        },
+        {
+            "name": "Observability-Driven Development",
+            "search_terms": ["observability-driven", "observability first", "instrument before implement"],
+            "search_terms_name": ["observability-driven"],
+        },
     ]
-    for name, desc in missing_areas:
-        lines.append(f"#### {name}")
-        lines.append(f"{desc}")
+
+    for area in coverage_areas:
+        name_hits = []
+        body_hits = []
+
+        for s in skills:
+            name_desc = f"{s['name']} {s['description']}".lower()
+            # Check name/description
+            for term in area["search_terms_name"]:
+                if term in name_desc:
+                    name_hits.append(s["id"])
+                    break
+
+            # Check body
+            fpath = REPOS_DIR / s["source_path"]
+            if fpath.exists():
+                try:
+                    content = fpath.read_text(errors="replace").lower()
+                    for term in area["search_terms"]:
+                        if term in content:
+                            body_hits.append(s["id"])
+                            break
+                except Exception:
+                    pass
+
+        # Determine coverage level
+        total_mentions = len(set(name_hits + body_hits))
+        if name_hits:
+            level = "Dedicated" if len(name_hits) >= 2 else "Mentioned"
+        elif total_mentions >= 5:
+            level = "Mentioned"
+        elif total_mentions >= 1:
+            level = "Thin"
+        else:
+            level = "Gap"
+
+        lines.append(f"#### {area['name']}")
+        lines.append(f"**Coverage: {level}** — {total_mentions} skills touch this topic")
+        if name_hits:
+            top = ", ".join(f"`{s.split('/')[-1]}`" for s in name_hits[:5])
+            lines.append(f"- In name/description: {top}")
+        if body_hits:
+            top = ", ".join(f"`{s.split('/')[-1]}`" for s in list(dict.fromkeys(body_hits))[:5])
+            more = f" (+{len(body_hits)-5} more)" if len(body_hits) > 5 else ""
+            lines.append(f"- In body text: {top}{more}")
+        if level in ("Thin", "Gap"):
+            lines.append(f"- **Recommendation:** Create a purpose-built skill for this area")
+        elif level == "Mentioned":
+            lines.append(f"- **Note:** Topic is referenced but no skill is purpose-built for enforcement/validation")
         lines.append("")
 
     return "\n".join(lines)

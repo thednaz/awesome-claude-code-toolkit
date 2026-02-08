@@ -362,34 +362,60 @@ These represent opportunities for custom skill development:
 - **[Tier 6]** What is the preference for AI-assisted code generation scope?
 - **[Tier 6]** What review/approval process applies to AI-generated code?
 
-### Missing Skill Areas Identified
+### Empirical Coverage Analysis
+
+Each area below was searched against all 1235 skill name/descriptions and body text.
+Coverage levels: **Dedicated** (purpose-built skill exists), **Mentioned** (topic appears in other skills), **Thin** (< 5 mentions), **Gap** (0-1 mentions).
 
 #### DDD Bounded Context Enforcement
-No skill enforces bounded context boundaries at code level. Skills discuss DDD concepts but don't validate that code respects context maps.
+**Coverage: Mentioned** — 11 skills touch this topic
+- In body text: `microservices-patterns`, `architecture-patterns`, `architect-review`, `backend-architect`, `ai-review` (+15 more)
+- **Note:** Topic is referenced but no skill is purpose-built for enforcement/validation
 
 #### CAP Theorem Trade-off Documentation
-No skill forces documentation of CAP choices per service. Distributed system skills assume consistency models without requiring explicit documentation.
+**Coverage: Thin** — 4 skills touch this topic
+- In body text: `architect-review`, `devops-troubleshooter`, `backend-architect`, `database-architect` (+9 more)
+- **Recommendation:** Create a purpose-built skill for this area
 
 #### Business Invariant Enforcement
-No skill validates that business rules are enforced across aggregates. Event-driven skills handle events but don't check invariant preservation.
+**Coverage: Thin** — 1 skills touch this topic
+- In body text: `haskell-developer`
+- **Recommendation:** Create a purpose-built skill for this area
 
 #### Distributed Systems Failure Mode Design
-Skills cover circuit breakers and retries but none systematically catalogs failure modes (network partition, split brain, data loss) per service.
+**Coverage: Mentioned** — 65 skills touch this topic
+- In name/description: `chaos-engineer`
+- In body text: `parallel-debugging`, `istio-traffic-management`, `python-error-handling`, `prompt-engineering-patterns`, `postmortem-writing` (+87 more)
+- **Note:** Topic is referenced but no skill is purpose-built for enforcement/validation
 
 #### Saga Compensation Pattern Verification
-Saga skills exist but none verifies that all compensation paths are tested. No skill ensures compensation idempotency.
+**Coverage: Mentioned** — 3 skills touch this topic
+- In name/description: `team-composition-analysis`
+- In body text: `saga-orchestration`, `deps-upgrade`
+- **Note:** Topic is referenced but no skill is purpose-built for enforcement/validation
 
 #### Event Schema Versioning Enforcement
-Event skills mention versioning but none enforces schema registry usage or validates backward compatibility on every event change.
+**Coverage: Mentioned** — 48 skills touch this topic
+- In name/description: `etl-specialist`
+- In body text: `microservices-patterns`, `event-store-design`, `cqrs-implementation`, `workflow-orchestration-patterns`, `database-migration` (+61 more)
+- **Note:** Topic is referenced but no skill is purpose-built for enforcement/validation
 
 #### Idempotency Enforcement
-Multiple skills mention idempotency but none provides a systematic check that all event handlers and API endpoints are idempotent.
+**Coverage: Mentioned** — 11 skills touch this topic
+- In body text: `workflow-orchestration-patterns`, `python-background-jobs`, `stripe-integration`, `rest-best-practices`, `payment-integration` (+6 more)
+- **Note:** Topic is referenced but no skill is purpose-built for enforcement/validation
 
 #### Consistency Model Checking
-No skill validates that the chosen consistency model (strong/eventual) is correctly implemented and tested per data path.
+**Coverage: Dedicated** — 25 skills touch this topic
+- In name/description: `visual-design-foundations`, `conductor-validator`, `theming-architecture`, `event-sourcing-architect`, `workflow-automate`
+- In body text: `microservices-patterns`, `cqrs-implementation`, `projection-patterns`, `architecture-decision-records`, `architect-review` (+25 more)
 
 #### Cross-Service Contract Testing
-Consumer-driven contract testing is mentioned but no skill enforces Pact or similar contract test execution in CI.
+**Coverage: Dedicated** — 17 skills touch this topic
+- In name/description: `testing-strategies`, `verify-contract`, `create-contract`
+- In body text: `web3-testing`, `code-reviewer`, `test-automator`, `terraform-specialist`, `backend-architect` (+29 more)
 
 #### Observability-Driven Development
-Monitoring skills exist but none enforces the pattern of designing observability before implementing features.
+**Coverage: Thin** — 2 skills touch this topic
+- In body text: `smart-debug`, `incident-responder`
+- **Recommendation:** Create a purpose-built skill for this area

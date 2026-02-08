@@ -180,34 +180,34 @@ Skills that frequently appear together based on shared assumptions:
 
 | Skill A | Skill B | Strength | Shared Context |
 |---|---|---|---|
-| `backend-architect` | `code-reviewer` | 12 | microservices, rate-limiting, auth, saga, observability |
-| `code-reviewer` | `test-automator` | 12 | microservices, bdd, tdd, ci-cd, observability |
-| `code-reviewer` | `security-auditor` | 11 | microservices, rate-limiting, auth, saga, observability |
-| `code-reviewer` | `performance-engineer` | 11 | microservices, rate-limiting, observability, caching, api-gateway |
-| `backend-architect` | `performance-engineer` | 11 | microservices, grpc, websocket, rest, event-driven |
-| `backend-architect` | `cloud-architect` | 10 | monolith, microservices, cqrs, event-driven, event-sourcing |
-| `architect-review` | `code-reviewer` | 9 | microservices, rate-limiting, tdd, auth, bdd |
-| `architect-review` | `backend-architect` | 9 | event-sourcing, grpc, microservices, cqrs, event-driven |
-| `backend-architect` | `devops-troubleshooter` | 9 | microservices, cqrs, rest, event-driven, event-sourcing |
-| `architect-review` | `performance-engineer` | 8 | event-driven, microservices, grpc, rate-limiting, observability |
-| `architect-review` | `cloud-architect` | 7 | event-sourcing, event-driven, microservices, cqrs, cqrs |
-| `devops-troubleshooter` | `performance-engineer` | 7 | rest, event-driven, microservices, rate-limiting, observability |
-| `cloud-architect` | `database-optimizer` | 7 | event-sourcing, event-driven, microservices, cqrs, cqrs |
-| `cloud-architect` | `devops-troubleshooter` | 7 | event-sourcing, event-driven, microservices, cqrs, cqrs |
-| `architect-review` | `devops-troubleshooter` | 6 | event-sourcing, event-driven, microservices, cqrs, rate-limiting |
-| `architect-review` | `test-automator` | 6 | microservices, bdd, tdd, ci-cd, observability |
-| `backend-architect` | `security-auditor` | 5 | microservices, rate-limiting, auth, saga, observability |
-| `architect-review` | `security-auditor` | 5 | microservices, rate-limiting, auth, saga, observability |
-| `performance-engineer` | `security-auditor` | 5 | microservices, rate-limiting, ci-cd, observability, api-gateway |
-| `cloud-architect` | `performance-engineer` | 5 | event-driven, microservices, caching, observability, api-gateway |
+| `backend-architect` | `code-reviewer` | 12 | microservices, observability, ci-cd, rate-limiting, api-gateway |
+| `code-reviewer` | `test-automator` | 12 | microservices, bdd, ci-cd, observability, tdd |
+| `code-reviewer` | `security-auditor` | 11 | microservices, ci-cd, observability, rate-limiting, api-gateway |
+| `code-reviewer` | `performance-engineer` | 11 | microservices, ci-cd, observability, rate-limiting, api-gateway |
+| `backend-architect` | `performance-engineer` | 11 | websocket, rest, grpc, microservices, event-driven |
+| `backend-architect` | `cloud-architect` | 10 | cqrs, monolith, microservices, event-sourcing, event-driven |
+| `architect-review` | `code-reviewer` | 9 | microservices, observability, ci-cd, saga, rate-limiting |
+| `architect-review` | `backend-architect` | 9 | cqrs, grpc, microservices, ddd, event-sourcing |
+| `backend-architect` | `devops-troubleshooter` | 9 | rest, cqrs, microservices, event-sourcing, event-driven |
+| `architect-review` | `performance-engineer` | 8 | microservices, grpc, event-driven, ci-cd, observability |
+| `architect-review` | `cloud-architect` | 7 | microservices, cqrs, event-driven, event-sourcing, observability |
+| `devops-troubleshooter` | `performance-engineer` | 7 | rest, microservices, event-driven, ci-cd, observability |
+| `cloud-architect` | `database-optimizer` | 7 | microservices, cqrs, event-driven, event-sourcing, observability |
+| `cloud-architect` | `devops-troubleshooter` | 7 | microservices, cqrs, event-driven, event-sourcing, observability |
+| `architect-review` | `devops-troubleshooter` | 6 | microservices, cqrs, event-driven, event-sourcing, observability |
+| `architect-review` | `test-automator` | 6 | microservices, bdd, ci-cd, observability, tdd |
+| `backend-architect` | `security-auditor` | 5 | microservices, ci-cd, observability, rate-limiting, api-gateway |
+| `architect-review` | `security-auditor` | 5 | microservices, ci-cd, observability, rate-limiting, api-gateway |
+| `performance-engineer` | `security-auditor` | 5 | microservices, api-gateway, ci-cd, observability, rate-limiting |
+| `cloud-architect` | `performance-engineer` | 5 | microservices, event-driven, api-gateway, ci-cd, observability |
 | `backend-architect` | `test-automator` | 5 | microservices, ci-cd, observability, scala |
 | `security-auditor` | `test-automator` | 5 | microservices, ci-cd, observability |
-| `cloud-architect` | `security-auditor` | 4 | microservices, saga, ci-cd, observability, api-gateway |
+| `cloud-architect` | `security-auditor` | 4 | microservices, api-gateway, ci-cd, observability, saga |
 | `performance-engineer` | `test-automator` | 4 | microservices, ci-cd, observability, scala |
-| `cloud-architect` | `code-reviewer` | 4 | microservices, saga, observability, caching, api-gateway |
+| `cloud-architect` | `code-reviewer` | 4 | microservices, observability, ci-cd, api-gateway, caching |
 | `backend-architect` | `frontend-developer` | 4 | websocket, ci-cd, caching, auth |
 | `code-reviewer` | `frontend-developer` | 4 | ci-cd, caching, auth |
-| `frontend-developer` | `performance-engineer` | 4 | websocket, caching, ci-cd |
+| `frontend-developer` | `performance-engineer` | 4 | websocket, ci-cd, caching |
 | `frontend-developer` | `network-engineer` | 4 | websocket, ci-cd, caching, auth |
 | `frontend-developer` | `mobile-developer` | 4 | websocket, ci-cd, caching, auth |
 
